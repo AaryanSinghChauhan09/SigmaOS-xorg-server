@@ -19,7 +19,5 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 `sigmaos-xorg` — X display output configuration manager.
 
-- `add/remove/list/get/mode/pos/primary/enable/disable/bounds`
-- `path` — print state file location
-
-State persists as JSON under `$XDG_STATE_HOME/sigmaos/`.
+- `add/remove/list/get/set-primary/pos/name/path`
+- State persists under `$XDG_STATE_HOME/sigmaos/`.
