@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-xorg-server — X display output configuration manager.
 #![forbid(unsafe_code)]
 
