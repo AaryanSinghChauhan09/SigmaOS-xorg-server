@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -78,8 +80,8 @@ fn main() {
                 while i < args.len() {
                     match args[i].as_str() {
                         "--pos" if i + 1 < args.len() => {
-                            let (x, y) = args[i + 1].split_once(',')
-                                .ok_or("--pos needs <x>,<y>")?;
+                            let (x, y) =
+                                args[i + 1].split_once(',').ok_or("--pos needs <x>,<y>")?;
                             out.x = x.parse().map_err(|_| "bad x".to_string())?;
                             out.y = y.parse().map_err(|_| "bad y".to_string())?;
                             i += 2;
@@ -117,10 +119,16 @@ fn main() {
                 let d = load();
                 for n in d.names() {
                     let o = d.get(n).map_err(|e| e.to_string())?;
-                    println!("{} {} {} @{},{}{}{}", n, o.mode.to_string(),
-                        if o.enabled { "on" } else { "off" }, o.x, o.y,
+                    println!(
+                        "{} {} {} @{},{}{}{}",
+                        n,
+                        o.mode.to_string(),
+                        if o.enabled { "on" } else { "off" },
+                        o.x,
+                        o.y,
                         if o.primary { " [primary]" } else { "" },
-                        if o.enabled { "" } else { "" });
+                        if o.enabled { "" } else { "" }
+                    );
                 }
                 if d.names().is_empty() {
                     println!("(no outputs)");
@@ -157,8 +165,10 @@ fn main() {
                     o.x = x.parse().map_err(|_| "bad x".to_string())?;
                     o.y = y.parse().map_err(|_| "bad y".to_string())?;
                 }
-                let (nx, ny) = (d.get(&args[1]).map_err(|e| e.to_string())?.x,
-                                d.get(&args[1]).map_err(|e| e.to_string())?.y);
+                let (nx, ny) = (
+                    d.get(&args[1]).map_err(|e| e.to_string())?.x,
+                    d.get(&args[1]).map_err(|e| e.to_string())?.y,
+                );
                 save(&d)?;
                 println!("'{}' pos -> {},{}", args[1], nx, ny);
             }
@@ -180,12 +190,10 @@ fn main() {
                 save(&d)?;
                 println!("'{}' {}abled", args[1], args[0]);
             }
-            "bounds" => {
-                match load().desktop_bounds() {
-                    Some((x, y, w, h)) => println!("{x},{y} {w}x{h}"),
-                    None => println!("(no enabled outputs)"),
-                }
-            }
+            "bounds" => match load().desktop_bounds() {
+                Some((x, y, w, h)) => println!("{x},{y} {w}x{h}"),
+                None => println!("(no enabled outputs)"),
+            },
             "path" => println!("{}", state_path().display()),
             other => return Err(format!("unknown command: {other}")),
         }

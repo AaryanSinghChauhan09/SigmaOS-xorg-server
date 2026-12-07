@@ -40,9 +40,17 @@ impl VideoMode {
         // Accept "1920x1080", "1920x1080@60", "1920x1080_60"
         let s = s.trim();
         let (geom, hz) = match s.split_once('@') {
-            Some((g, h)) => (g, h.parse::<u32>().map_err(|_| DisplayError::InvalidMode(s.into()))?),
+            Some((g, h)) => (
+                g,
+                h.parse::<u32>()
+                    .map_err(|_| DisplayError::InvalidMode(s.into()))?,
+            ),
             None => match s.split_once('_') {
-                Some((g, h)) => (g, h.parse::<u32>().map_err(|_| DisplayError::InvalidMode(s.into()))?),
+                Some((g, h)) => (
+                    g,
+                    h.parse::<u32>()
+                        .map_err(|_| DisplayError::InvalidMode(s.into()))?,
+                ),
                 None => (s, 60),
             },
         };
@@ -112,15 +120,21 @@ impl DisplayManager {
     }
 
     pub fn get(&self, name: &str) -> Result<&DisplayOutput, DisplayError> {
-        self.outputs.get(name).ok_or_else(|| DisplayError::NotFound(name.to_string()))
+        self.outputs
+            .get(name)
+            .ok_or_else(|| DisplayError::NotFound(name.to_string()))
     }
 
     pub fn get_mut(&mut self, name: &str) -> Result<&mut DisplayOutput, DisplayError> {
-        self.outputs.get_mut(name).ok_or_else(|| DisplayError::NotFound(name.to_string()))
+        self.outputs
+            .get_mut(name)
+            .ok_or_else(|| DisplayError::NotFound(name.to_string()))
     }
 
     pub fn remove(&mut self, name: &str) -> Result<DisplayOutput, DisplayError> {
-        self.outputs.remove(name).ok_or_else(|| DisplayError::NotFound(name.to_string()))
+        self.outputs
+            .remove(name)
+            .ok_or_else(|| DisplayError::NotFound(name.to_string()))
     }
 
     /// Ensure at most one primary: setting primary on `name` clears others.
@@ -145,7 +159,10 @@ impl DisplayManager {
         let mut it = self.enabled().into_iter();
         let first = it.next()?;
         let (mut x0, mut y0) = (first.x, first.y);
-        let (mut x1, mut y1) = (first.x + first.mode.width as i32, first.y + first.mode.height as i32);
+        let (mut x1, mut y1) = (
+            first.x + first.mode.width as i32,
+            first.y + first.mode.height as i32,
+        );
         for o in it {
             x0 = x0.min(o.x);
             y0 = y0.min(o.y);
@@ -188,7 +205,8 @@ mod tests {
     fn test_single_primary_aaa() {
         let mut d = DisplayManager::new();
         for n in ["DP-1", "HDMI-1"] {
-            d.add(DisplayOutput::new(n, VideoMode::parse("2560x1440").unwrap()).unwrap()).unwrap();
+            d.add(DisplayOutput::new(n, VideoMode::parse("2560x1440").unwrap()).unwrap())
+                .unwrap();
         }
         d.set_primary("DP-1").unwrap();
         d.set_primary("HDMI-1").unwrap();
@@ -211,7 +229,8 @@ mod tests {
     #[test]
     fn test_json_roundtrip_aaa() {
         let mut d = DisplayManager::new();
-        d.add(DisplayOutput::new("DP-1", VideoMode::parse("3840x2160@60").unwrap()).unwrap()).unwrap();
+        d.add(DisplayOutput::new("DP-1", VideoMode::parse("3840x2160@60").unwrap()).unwrap())
+            .unwrap();
         let back = DisplayManager::from_json(&d.to_json().unwrap()).unwrap();
         assert_eq!(back.names(), vec!["DP-1"]);
     }
