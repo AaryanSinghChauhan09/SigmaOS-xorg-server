@@ -120,14 +120,13 @@ fn main() {
                 for n in d.names() {
                     let o = d.get(n).map_err(|e| e.to_string())?;
                     println!(
-                        "{} {} {} @{},{}{}{}",
+                        "{} {} {} @{},{}{}",
                         n,
-                        o.mode.to_string(),
+                        o.mode,
                         if o.enabled { "on" } else { "off" },
                         o.x,
                         o.y,
-                        if o.primary { " [primary]" } else { "" },
-                        if o.enabled { "" } else { "" }
+                        if o.primary { " [primary]" } else { "" }
                     );
                 }
                 if d.names().is_empty() {
@@ -140,7 +139,7 @@ fn main() {
                 }
                 let o = load().get(&args[1]).map_err(|e| e.to_string())?.clone();
                 println!("name: {}", o.name);
-                println!("mode: {}", o.mode.to_string());
+                println!("mode: {}", o.mode);
                 println!("position: {},{}", o.x, o.y);
                 println!("primary: {}", o.primary);
                 println!("enabled: {}", o.enabled);
