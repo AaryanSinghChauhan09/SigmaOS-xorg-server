@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-SigmaOS-xorg-server
+# AGENTS.md — SigmaOS-xorg-server
 
 Machine-readable rules for AI agents working in this repository.
 
