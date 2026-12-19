@@ -1,6 +1,6 @@
 ---
 name: sigmaos-xorg-server-maintenance
-description: Maintain SigmaOS-xorg-server (system): Xorg server LTS build & config
+description: "Maintain SigmaOS-xorg-server (system): Xorg server LTS build & config"
 ---
 
 # SigmaOS-xorg-server Maintenance & Parity Skill
