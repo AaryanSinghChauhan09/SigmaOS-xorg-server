@@ -62,3 +62,16 @@ Architectural and reliability patterns inspired by mature open-source components
 1. Harden atomic boot-slot/state persistence with fsync barriers, checksummed headers, and deterministic rollback counters (RAUC/systemd-boot pattern).
 2. Add QEMU/OVMF hardware-in-the-loop and fault-injection tests covering corrupted metadata and partial-write recovery.
 3. Integrate cleanly with `SigmaOS-system` and `SigmaOS-ISO` boot profiles for end-to-end verified boot.
+
+## Debian-Edition Readiness
+
+SigmaOS ships two base tracks (Arch pacman / Debian trixie apt). Debian-track obligations for this component:
+
+- [ ] `.deb` packaging: lintian-clean build (component `build-deb.sh` or the
+      `SigmaOS-pkgs-deb` `trixie-sigmaos` overlay) with a
+      `dpkg-parsechangelog`-valid `debian/changelog`.
+- [ ] Debian-track semantics: match the reference tool's Debian behavior
+      (config paths, exit codes, systemd units). If consumed by the live
+      image, add it via `iso/debian-live` package lists or `includes.chroot`
+      and verify through the `debian-installer-e2e` / `debian-live-build`
+      gates rather than the Arch ISO path.
