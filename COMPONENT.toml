@@ -4,3 +4,6 @@ tier = 1
 description = "Xorg server LTS build & config"
 contracts = ['xorg-server-shim', 'xwayland-rootless-bridge', 'x11-display-host']
 upstream_inspirations = ['https://github.com/linuxmint/xorg-server-lts-vivid']
+
+[maturity]
+status = "implemented"
