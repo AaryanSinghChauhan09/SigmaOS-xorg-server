@@ -3,7 +3,7 @@ name = "sigmaos_xorg_server"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS xorg-server component inspired by Linux Mint / SigmaOS / Arch Linux."
+description = "Xorg server LTS build & config"
 
 [lib]
 name = "sigmaos_xorg_server"
