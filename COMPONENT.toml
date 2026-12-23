@@ -5,7 +5,7 @@ description = "Xorg server LTS build & config"
 language = "rust"
 license = "GPL-3.0-or-later"
 contracts = ['xorg-server-shim', 'xwayland-rootless-bridge', 'x11-display-host']
-upstream_inspirations = ['https://github.com/linuxmint/xorg-server-lts-vivid']
+upstream = ["https://github.com/linuxmint/xorg-server-lts-vivid"]
 
 [contract]
 provides = []
