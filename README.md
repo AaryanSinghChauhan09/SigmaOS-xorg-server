@@ -1,7 +1,7 @@
 # SigmaOS-xorg-server
 
 - **Description:** Xorg server LTS build & config
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~450 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-system`
